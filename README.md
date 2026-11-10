@@ -31,32 +31,22 @@ The evalulation metric for these models was macro F1 score. I would first print 
 A large and serious problem that occured was constant crashing, found to be caused by TfidfVectorizer, which is a combination of CountVectorizer and TfidfTransformer. The countVectorizer step would consume too much memory when run on review text so HashingVectorizer was used to great success. Then TfidfTransformer would be run from the HashingVectorizer that was used for the review text and CountVectorizer that was used for genres, which have a much smaller vocabulary that review text. The runtime was also a major pain point and could have been improved with the use of a GPU. Some open questions I have are how well can this model perform on multilingual data? What kind of hashing algorithmn does HashingVectorizer use and can hash collisions cause real noticable problems for my model? Could I keep expanding my ensemble and beat professor Galleti's score again?
 
 ### Citations
-VADER :
+
+**VADER**
 
 Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, June 2014.
 
-TfidfVectorizer
+**TfidfVectorizer**
 
 https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html
 
-GC
+**GC**
 
 https://docs.python.org/3/library/gc.html
 
-Joblib
+**Joblib**
 
 **The joblib developers.** *joblib* (version: latest).
 DOI: [10.5281/zenodo.14915601](https://doi.org/10.5281/zenodo.14915601)
 URL: <https://github.com/joblib/joblib>
-
-## Metadata
-
-| Field | Value |
-|---|---|
-| Title | joblib |
-| Authors | The joblib developers |
-| Version | latest |
-| DOI | [10.5281/zenodo.14915601](https://doi.org/10.5281/zenodo.14915601) |
-| URL | <https://github.com/joblib/joblib> |
-| CFF version | 1.2.0 |
 
